@@ -48,11 +48,11 @@ window.PROOF = {
   disciplines: [
     {
       id: "am", name: "Account Management", short: "Account Manager (AM)", motto: "Own the Client",
-      items: ["Handle all client comms", "Curate the experience", "Build the event plan", "Build the budget", "Open POs", "Reconcile budgets"],
+      items: ["Handle all client comms", "Curate the experience", "Build the budget", "Open POs", "Reconcile budgets"],
     },
     {
       id: "pm", name: "Project Management", short: "Project Manager (PM)", motto: "Own the Details",
-      items: ["Handle inter-team comms", "Build the logistics plan", "Manage key vendors", "Build the pack list", "Expense codes", "Fiscal responsibility"],
+      items: ["Handle inter-team comms", "Build the event plan", "Build the logistics plan", "Manage key vendors", "Build the pack list", "Expense codes", "Fiscal responsibility"],
     },
     {
       id: "prod", name: "Production Management", short: "Production Manager", motto: "Own the Execution",
@@ -172,11 +172,21 @@ window.PROOF = {
       ask: ["forrest"],
     },
     {
-      id: "event-plan", name: "Event Plan Entry", icon: "🗺️", status: "soon", stage: "Before the event",
-      summary: "Getting the event plan into the system.",
-      purpose: "", trigger: "", steps: [], mistakes: [],
-      note: "Account Managers build the event plan as part of owning the client.",
-      todo: "Needs: purpose, trigger, steps, and common mistakes.",
+      id: "event-plan", name: "Event Plan Entry", icon: "🗺️", status: "ready", stage: "Before the event",
+      summary: "Get everything you learn about an event into proof.management, where it can be actioned.",
+      purpose: "To take the information gathered from calls with the venue, the client, the production team, and the planning team and put it all in one place where it can be actioned.",
+      trigger: "Any time you get concrete information about an event, enter it into proof.management.",
+      steps: [
+        { title: "Log in to proof.management", detail: "Head to proof.management." },
+        { title: "Navigate to the event", detail: "Find the event you have new information for." },
+        { title: "Enter the information", detail: "Place each piece of information in the relevant field of the event." },
+      ],
+      mistakes: [
+        "**Late entry.** Our field team and scheduling team then have to make last-minute, often costly changes to the plan.",
+        "**Incomplete entry.** The event won't sync correctly with Diageo's internal recap systems.",
+      ],
+      tips: ["If it is not entered in proof.management, it is not real."],
+      note: "**Project Managers own the event plan.**",
       ask: [],
     },
     {
@@ -199,7 +209,10 @@ window.PROOF = {
         { title: "Submit it", detail: "As soon as you submit, the request goes to **Tom** for approval." },
         { title: "It tracks itself", detail: "The expense is tracked to your budget in proof.management automatically." },
       ],
-      mistakes: [],
+      mistakes: [
+        "Entering the wrong event code, so the expense is tracked to the wrong budget.",
+        "Entering a request **after the event has been reconciled**. It throws off the accounting team and the decision-makers who already relied on the final numbers.",
+      ],
       tips: [
         "**W-9 requirement:** if we expect to pay a payee **more than $2,000 per year**, we need a W-9 from them. Upload it on the Check Request Form in the same place as the invoice.",
         "**Wires are the exception, not the rule.** We can do a wire, but only if there is a legitimate business reason.",
@@ -207,7 +220,7 @@ window.PROOF = {
         "**Verbally confirm the banking details** with a qualified representative of the payee before a wire goes out.",
       ],
       ask: ["valerie", "forrest"],
-      todo: "Add common mistakes, plus how to request a W-9 from a payee.",
+      todo: "Add how to request a W-9 from a payee.",
     },
     {
       id: "expense-reporting", name: "Expense Reporting", icon: "🧾", status: "ready", stage: "During & after the event",
@@ -231,14 +244,16 @@ window.PROOF = {
     {
       id: "recaps", name: "Recaps", icon: "📸", status: "draft", stage: "After the event",
       summary: "The write-up (and photos) that tell the story of an event.",
-      purpose: "", trigger: "The event concludes. The Client Services Manager owns the recap.", steps: [
+      purpose: "To show our work to the client, to build a portfolio of what we've done, and to highlight our wins.", trigger: "The event concludes. The Client Services Manager owns the recap.", steps: [
         { title: "The event concludes", detail: "The clock starts: the touring team has **24 hours** to submit." },
         { title: "Touring team uploads photos and KPIs", detail: "They upload event photos and KPI numbers into proof.management. Unless a professional photographer was hired, these uploads are the source of the photos." },
         { title: "Check at the 24-hour mark", detail: "The Client Services Manager checks proof.management for the photos and KPI numbers." },
         { title: "Chase anything missing", detail: "If photos or KPIs haven't been submitted within 24 hours of the event ending, the Client Services Manager contacts the touring team to get them." },
         { title: "Write the recap", detail: "Use the photos and KPIs to build a recap with real detail (see the tips below)." },
+        { title: "Upload the recap to the event", detail: "Add the finished recap to the event in proof.management. If it's not entered there, it's not real." },
       ], mistakes: [
         "A recap that just says \"the event was great.\" Add real detail.",
+        "Finishing the recap but not uploading it to the event in proof.management.",
         "Waiting on the touring team instead of reaching out once 24 hours have passed.",
       ],
       tips: [
@@ -248,7 +263,7 @@ window.PROOF = {
         "Add a shot list to the event ahead of time.",
         "Hire a photographer when it makes sense. Their photos replace the touring team's uploads as the source.",
       ],
-      todo: "Needs: purpose, the recap format/template, and an example recap. (Tips pulled from the AM/PM Summit deck.)",
+      todo: "Needs: the recap format/template and an example recap. (Tips pulled from the AM/PM Summit deck.)",
       ask: [],
     },
     {
@@ -274,8 +289,8 @@ window.PROOF = {
 
   /* ---------- GLOSSARY ---------- */
   glossary: [
-    { term: "AM (Account Manager)", def: "Owns the client. Handles all client comms, builds the event plan and budget, opens POs, and reconciles budgets." },
-    { term: "PM (Project Manager)", def: "Owns the details. Handles inter-team comms, logistics plans, key vendors, pack lists, expense codes, and fiscal responsibility." },
+    { term: "AM (Account Manager)", def: "Owns the client. Handles all client comms, builds the budget, opens POs, and reconciles budgets." },
+    { term: "PM (Project Manager)", def: "Owns the details. Handles inter-team comms, the event plan, logistics plans, key vendors, pack lists, expense codes, and fiscal responsibility." },
     { term: "Production Manager", def: "Owns the execution. Manages production teams, design, strategy, assets, permitting, engineering, and partner sourcing." },
     { term: "Ambassador program", def: "A Proof program led by Marvin Bahr, EVP, Ambassadors." },
     { term: "Brand", def: "A product line we work on for a client, such as Bulleit or Crown Royal for Diageo." },
@@ -291,7 +306,7 @@ window.PROOF = {
     { term: "W-9", def: "A tax form a payee fills out with their legal name, address and tax ID. We need one if we'll pay them more than $2,000 per year; it's uploaded on the Check Request Form with the invoice." },
     { term: "Wire", def: "A bank wire payment. Only allowed with a legitimate business reason, approved by Valerie, with banking details verbally confirmed with a qualified representative of the payee." },
     { term: "Reconciliation", def: "Comparing budgeted vs. actual costs for an event to determine profitability, then reporting final costs to the brand." },
-    { term: "Recap", def: "The post-event write-up and photos, owned by the Client Services Manager. Photos and KPIs come from the touring team's uploads in proof.management (or a professional photographer, if hired)." },
+    { term: "Recap", def: "The post-event write-up and photos that show our work to the client, build our portfolio, and highlight our wins; owned by the Client Services Manager. Photos and KPIs come from the touring team's uploads in proof.management (or a professional photographer, if hired)." },
     { term: "SOW (Statement of Work)", def: "The agreement we send the client for new work. Once signed, the client opens a PO." },
   ],
 
