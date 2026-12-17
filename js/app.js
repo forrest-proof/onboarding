@@ -51,8 +51,8 @@
   ];
 
   /* ---------- small renderers ---------- */
-  const statusLabel = { ready: "Ready", draft: "Draft", soon: "Coming soon" };
-  const pill = s => `<span class="pill ${s}">${statusLabel[s]}</span>`;
+  const statusLabel = { draft: "Draft", soon: "In progress" };   // finished ("ready") items show no badge
+  const pill = s => statusLabel[s] ? `<span class="pill ${s}">${statusLabel[s]}</span>` : "";
   const initials = n => n.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
   const person = c => `
     <div class="card person">
@@ -302,12 +302,13 @@
   const notFound = () => `<div class="page"><h1>Hmm, can't find that</h1><p><a class="btn" href="#/home">Back to start</a></p></div>`;
 
   /* ---------- router ---------- */
+  const fmtDate = iso => { const d = new Date(iso + "T12:00:00"); return isNaN(d) ? iso : d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); };
   const view = $("#view");
   const route = () => {
     const [pg, arg] = location.hash.replace(/^#\/?/, "").split("/");
     const name = pg || "home";
     const html = name === "process" ? pages.process(arg) : pages[name] ? pages[name]() : notFound();
-    view.innerHTML = html + `<div class="foot">Content lives in <code>js/data.js</code>. Last built ${new Date().toLocaleDateString()}.</div>`;
+    view.innerHTML = html + `<div class="foot">Last updated by Forrest on ${esc(fmtDate(D.lastUpdated))}</div>`;
     window.scrollTo(0, 0);
     document.title = (name === "home" ? "" : titleFor(name, arg) + " · ") + "How Proof Works";
     renderNav(name, arg);

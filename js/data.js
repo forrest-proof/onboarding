@@ -8,6 +8,8 @@
    ===================================================================== */
 window.PROOF = {
 
+  lastUpdated: "2026-12-17",   // YYYY-MM-DD, shown in the page footer. Bump this when you publish changes.
+
   company: {
     name: "Proof Media Mix",
     short: "Proof",
