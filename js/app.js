@@ -30,9 +30,9 @@
     { id: "sow", label: "SOW", emoji: "✍️", sub: "Agree it", proc: "sow", owner: "Forrest sends, AM copied",
       text: "The budget becomes a Statement of Work. Send it to Forrest along with who is signing." },
     { id: "pos", label: "PO", emoji: "📑", sub: "Fund it", proc: "pos", owner: "Diageo opens, Forrest logs",
-      text: "Once the SOW is signed, the client opens a PO. That's the funding. Forrest logs it in proof.management." },
+      text: "Once the SOW is signed, the client opens a PO. That's the funding. Forrest logs it in proof.management. **The PO has to be in place before the event gets its Emburse code.**" },
     { id: "event", label: "Event", emoji: "🎉", sub: "Run it", proc: null, owner: "The whole team",
-      text: "Production and project management bring the experience to life. Keep receipts as you go!" },
+      text: "Production and project management bring the experience to life. Every event must already be tied to a **PO** and have an **Emburse code**. Keep receipts as you go!" },
     { id: "expense-reporting", label: "Expenses", emoji: "🧾", sub: "Tag it", proc: "expense-reporting", owner: "Everyone, weekly by Wednesday",
       text: "Every expense gets a receipt, a business purpose, and an event in Emburse Spend." },
     { id: "reconciliation", label: "Reconcile", emoji: "⚖️", sub: "Prove it", proc: "reconciliation", owner: "AM + Forrest & Lindsay",
@@ -82,6 +82,7 @@
               <span class="emoji">${n.emoji}</span><b>${n.label}</b><small>${n.sub}</small></button>`).join("")}
         </div>
         <div id="lifePanel">${lifePanel()}</div>
+        ${D.eventRule ? `<div class="callout" style="margin-top:16px"><h3>⚠️ ${esc(D.eventRule.title)}</h3><p>${md(D.eventRule.text)}</p></div>` : ""}
       </section>
 
       <section>
